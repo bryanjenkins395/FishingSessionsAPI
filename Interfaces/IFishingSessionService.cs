@@ -6,7 +6,7 @@ namespace FishingSessionsAPI.Interfaces
 {
     public interface IFishingSessionService
     {
-        FishingSession StartSession();
+        StartSessionResult StartSession();
         EndSessionResult EndSession(int id);
 
         FishingSession? GetSessionById(int id);

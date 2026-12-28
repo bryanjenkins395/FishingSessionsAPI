@@ -17,8 +17,19 @@ namespace FishingSessionsAPI.Services
         {
             _context = context;
         }
-        public FishingSession StartSession()
+        public StartSessionResult StartSession()
         {
+            bool hasActiveSession = _context.FishingSessions.Any(f => f.EndTime == null);
+
+            if (hasActiveSession)
+            {
+                return new StartSessionResult
+                {
+                    ErrorMessage = "There is already an active session",
+                    OutCome = StartSessionOutcome.AlreadyActive
+                };
+            }
+
             var session = new FishingSession
             {
                 StartTime = DateTime.Now,
@@ -27,7 +38,12 @@ namespace FishingSessionsAPI.Services
 
             _context.FishingSessions.Add(session);
             _context.SaveChanges();
-            return session;
+
+            return  new StartSessionResult
+            {                
+                OutCome = StartSessionOutcome.Success,
+                Session = session
+            };
         }
 
         public EndSessionResult EndSession(int id)
@@ -69,7 +85,7 @@ namespace FishingSessionsAPI.Services
 
         public List<FishingSession> GetActiveSessions()
         {
-            return _context.FishingSessions.Where(f => f.EndTime != null).ToList();
+            return _context.FishingSessions.Where(f => f.EndTime == null).ToList();
         }
 
         public List<FishingSessionDto> GetCompletedSessions()
