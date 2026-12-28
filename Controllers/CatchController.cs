@@ -17,9 +17,20 @@ namespace FishingSessionsAPI.Controllers
         [HttpPost]
         public IActionResult LogCatch(int fishingSessionId, DateTime caughtAt)
         {
-            var catchRecord = _catchService.LogCatch(fishingSessionId, caughtAt);
+            var catchResult = _catchService.LogCatch(fishingSessionId, caughtAt);
 
-            return Ok(catchRecord);
+            switch (catchResult.Outcome)
+            {
+                case Enums.LogCatchOutcome.Success:
+                    return Ok(catchResult.Catch);
+                case Enums.LogCatchOutcome.SessionNotFound:
+                    return NotFound(catchResult.ErrorMessage);
+                case Enums.LogCatchOutcome.SessionAlreadyEnded:
+                    return Conflict(catchResult.ErrorMessage);
+                default:
+                    return StatusCode(500, "Unexpected catch outcome");
+            }
+
         }
 
 
