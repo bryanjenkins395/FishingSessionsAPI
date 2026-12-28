@@ -33,7 +33,7 @@ namespace FishingSessionsAPI.Services
                     Outcome = Enums.LogCatchOutcome.SessionAlreadyEnded,
                     ErrorMessage = "Cannot log a catch against a completed session"
                 };
-            }
+            }        
 
             var catchRecord = new Catch
             {
