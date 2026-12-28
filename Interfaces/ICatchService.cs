@@ -1,9 +1,10 @@
 ﻿using FishingSessionsAPI.Models;
+using FishingSessionsAPI.Results;
 
 namespace FishingSessionsAPI.Interfaces
 {
     public interface ICatchService
     {
-        Catch LogCatch(int fishingSessionId, DateTime caughtAt);
+        LogCatchResult LogCatch(int fishingSessionId, DateTime caughtAt);
     }
 }

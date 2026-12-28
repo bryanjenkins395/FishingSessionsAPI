@@ -1,5 +1,6 @@
 ﻿using FishingSessionsAPI.Enums;
 using FishingSessionsAPI.Interfaces;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FishingSessionsAPI.Controllers
@@ -21,12 +22,16 @@ namespace FishingSessionsAPI.Controllers
         {
             var sessionResult = _fishingSessionService.StartSession();
 
-            if (sessionResult.OutCome == StartSessionOutcome.AlreadyActive)
+            switch (sessionResult.OutCome)
             {
-                return Conflict(sessionResult.ErrorMessage);
+                case Enums.StartSessionOutcome.Success:
+                    return Ok(sessionResult.Session);
+                case Enums.StartSessionOutcome.AlreadyActive:
+                    return Conflict(sessionResult.ErrorMessage);               
+                default:
+                    return StatusCode(500, "Unexpected start session outcome");
             }
-
-            return Ok(sessionResult.Session);
+           
         }
 
         [HttpPut("{id}")]
@@ -34,23 +39,17 @@ namespace FishingSessionsAPI.Controllers
         {
             var result = _fishingSessionService.EndSession(id);
 
-            if (result.OutCome == EndSessionOutcome.NotFound)
+            switch (result.OutCome)
             {
-                return NotFound(result.ErrorMessage);
+                case Enums.EndSessionOutcome.Success:
+                    return Ok();
+                case Enums.EndSessionOutcome.NotFound:
+                    return NotFound(result.ErrorMessage);
+                case Enums.EndSessionOutcome.AlreadyEnded:
+                    return Conflict(result.ErrorMessage);
+                default:
+                    return StatusCode(500, "Unexpected end session outcome");
             }
-
-            if (result.OutCome == EndSessionOutcome.AlreadyEnded)
-            {
-                return Conflict(result.ErrorMessage);
-            }
-
-            if (result.OutCome == EndSessionOutcome.Success)
-            {
-                return Ok();
-            }
-
-            return StatusCode(500);
-
 
         }
 
