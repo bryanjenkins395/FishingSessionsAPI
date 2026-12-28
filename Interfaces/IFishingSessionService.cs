@@ -1,4 +1,5 @@
-﻿using FishingSessionsAPI.Models;
+﻿using FishingSessionsAPI.DTO;
+using FishingSessionsAPI.Models;
 using FishingSessionsAPI.Results;
 
 namespace FishingSessionsAPI.Interfaces
@@ -9,5 +10,7 @@ namespace FishingSessionsAPI.Interfaces
         EndSessionResult EndSession(int id);
 
         FishingSession? GetSessionById(int id);
+        List<FishingSession> GetActiveSessions();
+        List<FishingSessionDto> GetCompletedSessions();
     }
 }

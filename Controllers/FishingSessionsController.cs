@@ -58,5 +58,19 @@ namespace FishingSessionsAPI.Controllers
             }
             return Ok(session);
         }
+
+        [HttpGet("active")]
+        public IActionResult GetActiveSessions()
+        {
+            var sessions = _fishingSessionService.GetActiveSessions();
+            return Ok(sessions);
+        }
+
+        [HttpGet("completed")]
+        public IActionResult GetCompletedSessions()
+        {
+            var completedSessions = _fishingSessionService.GetCompletedSessions();
+            return Ok(completedSessions);
+        }
     }
 }

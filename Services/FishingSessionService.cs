@@ -4,6 +4,8 @@ using FishingSessionsAPI.Models;
 using Microsoft.AspNetCore.Http.HttpResults;
 using FishingSessionsAPI.Results;
 using FishingSessionsAPI.Enums;
+using Microsoft.EntityFrameworkCore;
+using FishingSessionsAPI.DTO;
 
 namespace FishingSessionsAPI.Services
 {
@@ -63,6 +65,32 @@ namespace FishingSessionsAPI.Services
         public FishingSession? GetSessionById(int id)
         {
             return _context.FishingSessions.FirstOrDefault(s => s.Id == id);
+        }
+
+        public List<FishingSession> GetActiveSessions()
+        {
+            return _context.FishingSessions.Where(f => f.EndTime != null).ToList();
+        }
+
+        public List<FishingSessionDto> GetCompletedSessions()
+        {
+            return _context.FishingSessions
+                    .Where(f => f.EndTime != null)
+                    .OrderByDescending(f => f.StartTime)
+                     .Select(f => new FishingSessionDto
+                     {
+                         Id = f.Id,
+                         StartTime = f.StartTime,
+                         EndTime = f.EndTime,
+                         Catches = f.Catches.Select(c => new CatchDto
+                         {
+                             Id = c.Id,
+                             FishingSessionId = c.FishingSessionId,
+                             CaughtAt = c.CaughtAt
+                         }).ToList()
+                     })
+                    .ToList();
+
         }
     }
 }
