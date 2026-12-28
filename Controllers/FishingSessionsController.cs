@@ -19,8 +19,14 @@ namespace FishingSessionsAPI.Controllers
         [HttpPost]
         public IActionResult StartSession()
         {
-            var session = _fishingSessionService.StartSession();
-            return Ok(session);
+            var sessionResult = _fishingSessionService.StartSession();
+
+            if (sessionResult.OutCome == StartSessionOutcome.AlreadyActive)
+            {
+                return Conflict(sessionResult.ErrorMessage);
+            }
+
+            return Ok(sessionResult.Session);
         }
 
         [HttpPut("{id}")]
