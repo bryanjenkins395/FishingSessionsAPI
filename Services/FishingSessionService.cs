@@ -17,9 +17,9 @@ namespace FishingSessionsAPI.Services
         {
             _context = context;
         }
-        public StartSessionResult StartSession()
+        public async Task<StartSessionResult> StartSessionAsync()
         {
-            bool hasActiveSession = _context.FishingSessions.Any(f => f.EndTime == null);
+            bool hasActiveSession = await _context.FishingSessions.AnyAsync(f => f.EndTime == null);
 
             if (hasActiveSession)
             {
@@ -37,7 +37,7 @@ namespace FishingSessionsAPI.Services
             };
 
             _context.FishingSessions.Add(session);
-            _context.SaveChanges();
+            await _context.SaveChangesAsync();
 
             return  new StartSessionResult
             {                
@@ -46,9 +46,9 @@ namespace FishingSessionsAPI.Services
             };
         }
 
-        public EndSessionResult EndSession(int id)
+        public async Task<EndSessionResult> EndSessionAsync(int id)
         {
-            var session = GetSessionById(id);
+            var session = await GetSessionByIdAsync(id);
 
             if (session == null)
             {
@@ -70,7 +70,7 @@ namespace FishingSessionsAPI.Services
 
             session.EndTime = DateTime.Now;
 
-            _context.SaveChanges();
+            await _context.SaveChangesAsync();
 
             return new EndSessionResult
             {
@@ -78,19 +78,19 @@ namespace FishingSessionsAPI.Services
             };
         }
 
-        public FishingSession? GetSessionById(int id)
+        public async Task<FishingSession?> GetSessionByIdAsync(int id)
         {
-            return _context.FishingSessions.FirstOrDefault(s => s.Id == id);
+            return await _context.FishingSessions.FirstOrDefaultAsync(s => s.Id == id);
         }
 
-        public List<FishingSession> GetActiveSessions()
+        public async Task<List<FishingSession>> GetActiveSessionsAsync()
         {
-            return _context.FishingSessions.Where(f => f.EndTime == null).ToList();
+            return await _context.FishingSessions.Where(f => f.EndTime == null).ToListAsync();
         }
 
-        public List<FishingSessionDto> GetCompletedSessions()
+        public async Task<List<FishingSessionDto>> GetCompletedSessionsAsync()
         {
-            return _context.FishingSessions
+            return  await _context.FishingSessions
                     .Where(f => f.EndTime != null)
                     .OrderByDescending(f => f.StartTime)
                      .Select(f => new FishingSessionDto
@@ -105,7 +105,7 @@ namespace FishingSessionsAPI.Services
                              CaughtAt = c.CaughtAt
                          }).ToList()
                      })
-                    .ToList();
+                    .ToListAsync();
 
         }
     }

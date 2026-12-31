@@ -6,11 +6,11 @@ namespace FishingSessionsAPI.Interfaces
 {
     public interface IFishingSessionService
     {
-        StartSessionResult StartSession();
-        EndSessionResult EndSession(int id);
+        Task<StartSessionResult> StartSessionAsync();
+        Task<EndSessionResult> EndSessionAsync(int id);
 
-        FishingSession? GetSessionById(int id);
-        List<FishingSession> GetActiveSessions();
-        List<FishingSessionDto> GetCompletedSessions();
+        Task<FishingSession?> GetSessionByIdAsync(int id);
+        Task<List<FishingSession>> GetActiveSessionsAsync();
+        Task<List<FishingSessionDto>> GetCompletedSessionsAsync();
     }
 }

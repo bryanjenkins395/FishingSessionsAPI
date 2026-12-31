@@ -2,6 +2,7 @@
 using FishingSessionsAPI.Interfaces;
 using FishingSessionsAPI.Models;
 using FishingSessionsAPI.Results;
+using Microsoft.EntityFrameworkCore;
 
 namespace FishingSessionsAPI.Services
 {
@@ -13,9 +14,9 @@ namespace FishingSessionsAPI.Services
         {
             _context = context;
         }
-        public LogCatchResult LogCatch(int fishingSessionId, DateTime caughtAt)
+        public async Task<LogCatchResult> LogCatchAsync(int fishingSessionId, DateTime caughtAt)
         {
-            var session = _context.FishingSessions.FirstOrDefault(f => f.Id == fishingSessionId);
+            var session = await _context.FishingSessions.FirstOrDefaultAsync(f => f.Id == fishingSessionId);
 
             if (session == null)
             {
@@ -42,7 +43,7 @@ namespace FishingSessionsAPI.Services
             };
 
             _context.Catches.Add(catchRecord);
-            _context.SaveChanges();
+            await _context.SaveChangesAsync();
 
             return new LogCatchResult
             {
@@ -50,7 +51,7 @@ namespace FishingSessionsAPI.Services
                 Catch = new DTO.CatchDto
                 {
                     Id = catchRecord.Id,
-                    FishingSessionId = session.Id,
+                    FishingSessionId = catchRecord.FishingSessionId,
                     CaughtAt = catchRecord.CaughtAt
 
                 }

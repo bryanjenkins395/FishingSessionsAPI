@@ -15,9 +15,9 @@ namespace FishingSessionsAPI.Controllers
         }
 
         [HttpPost]
-        public IActionResult LogCatch(int fishingSessionId, DateTime caughtAt)
+        public async Task<IActionResult> LogCatchAsync(int fishingSessionId, DateTime caughtAt)
         {
-            var catchResult = _catchService.LogCatch(fishingSessionId, caughtAt);
+            var catchResult = await _catchService.LogCatchAsync(fishingSessionId, caughtAt);
 
             switch (catchResult.Outcome)
             {
