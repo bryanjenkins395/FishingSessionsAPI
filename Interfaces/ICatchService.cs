@@ -5,6 +5,6 @@ namespace FishingSessionsAPI.Interfaces
 {
     public interface ICatchService
     {
-        LogCatchResult LogCatch(int fishingSessionId, DateTime caughtAt);
+        Task<LogCatchResult> LogCatchAsync(int fishingSessionId, DateTime caughtAt);
     }
 }

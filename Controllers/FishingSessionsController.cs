@@ -18,9 +18,9 @@ namespace FishingSessionsAPI.Controllers
         }
 
         [HttpPost]
-        public IActionResult StartSession()
+        public async Task<IActionResult> StartSessionAsync()
         {
-            var sessionResult = _fishingSessionService.StartSession();
+            var sessionResult = await _fishingSessionService.StartSessionAsync();
 
             switch (sessionResult.OutCome)
             {
@@ -35,9 +35,9 @@ namespace FishingSessionsAPI.Controllers
         }
 
         [HttpPut("{id}")]
-        public IActionResult EndSession(int id)
+        public async Task<IActionResult> EndSessionAsync(int id)
         {
-            var result = _fishingSessionService.EndSession(id);
+            var result = await _fishingSessionService.EndSessionAsync(id);
 
             switch (result.OutCome)
             {
@@ -54,9 +54,9 @@ namespace FishingSessionsAPI.Controllers
         }
 
         [HttpGet]
-        public IActionResult GetSessionById(int id)
+        public async Task<IActionResult> GetSessionById(int id)
         {
-            var session = _fishingSessionService.GetSessionById(id);
+            var session = await _fishingSessionService.GetSessionByIdAsync(id);
             if (session == null)
             {
                 return NotFound();
@@ -65,16 +65,16 @@ namespace FishingSessionsAPI.Controllers
         }
 
         [HttpGet("active")]
-        public IActionResult GetActiveSessions()
+        public async Task<IActionResult> GetActiveSessionsAsync()
         {
-            var sessions = _fishingSessionService.GetActiveSessions();
+            var sessions = await _fishingSessionService.GetActiveSessionsAsync();
             return Ok(sessions);
         }
 
         [HttpGet("completed")]
-        public IActionResult GetCompletedSessions()
+        public async Task<IActionResult> GetCompletedSessionsAsync()
         {
-            var completedSessions = _fishingSessionService.GetCompletedSessions();
+            var completedSessions = await _fishingSessionService.GetCompletedSessionsAsync();
             return Ok(completedSessions);
         }
     }
