@@ -64,14 +64,14 @@ namespace FishingSessionsAPI.Controllers
             return Ok(session);
         }
 
-        [HttpGet("active")]
+        [HttpGet]
         public async Task<IActionResult> GetActiveSessionsAsync()
         {
             var sessions = await _fishingSessionService.GetActiveSessionsAsync();
             return Ok(sessions);
         }
 
-        [HttpGet("completed")]
+        [HttpGet]
         public async Task<IActionResult> GetCompletedSessionsAsync()
         {
             var completedSessions = await _fishingSessionService.GetCompletedSessionsAsync();
